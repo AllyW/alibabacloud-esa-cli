@@ -1,22 +1,15 @@
-import { promises as fs } from 'fs';
-import path from 'path';
-
 import chalk from 'chalk';
 import inquirer from 'inquirer';
 import fetch from 'node-fetch';
 
 import t from '../i18n/index.js';
 import logger from '../libs/logger.js';
+import { VERSION as CLI_VERSION } from '../libs/version.js';
 import execCommand from '../utils/command.js';
-import { getDirName } from '../utils/fileUtils/base.js';
 
 export async function handleCheckVersion() {
-  const __dirname = getDirName(import.meta.url);
-  const packageJsonPath = path.join(__dirname, '..', '..', 'package.json');
   try {
-    const jsonString = await fs.readFile(packageJsonPath, 'utf-8');
-    const packageJson = JSON.parse(jsonString);
-    console.log(`v${packageJson.version}`);
+    console.log(`v${CLI_VERSION}`);
   } catch (error) {
     console.error('Error reading version', error);
   }
@@ -30,11 +23,7 @@ export async function checkCLIVersion(
   currentCommand?: string
 ): Promise<boolean> {
   try {
-    const __dirname = getDirName(import.meta.url);
-    const packageJsonPath = path.join(__dirname, '..', '..', 'package.json');
-    const jsonString = await fs.readFile(packageJsonPath, 'utf-8');
-    const packageJson = JSON.parse(jsonString);
-    const currentVersion = packageJson.version;
+    const currentVersion = CLI_VERSION;
     const response = await fetch('https://registry.npmjs.org/esa-cli/latest');
     if (!response.ok) {
       return true;

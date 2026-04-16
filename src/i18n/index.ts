@@ -1,13 +1,7 @@
-import { resolve } from 'path';
-
 import logger from '../libs/logger.js';
-import { getDirName } from '../utils/fileUtils/base.js';
 import { getCliConfig } from '../utils/fileUtils/index.js';
-import { readJson } from '../utils/readJson.js';
 
-const localesJson = readJson(
-  resolve(getDirName(import.meta.url), './locales.json')
-);
+import localesJson from './locales.json' with { type: 'json' };
 
 interface Locales {
   [key: string]: {

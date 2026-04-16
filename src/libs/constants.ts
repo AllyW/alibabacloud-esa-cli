@@ -1,16 +1,13 @@
-import { createRequire } from 'module';
-
-const require = createRequire(import.meta.url);
-const packageJson = require('../../package.json');
+import { VERSION } from './version.js';
 
 /**
  * CLI User-Agent string for API requests
  * Format: esa-cli/{version}
  * This helps identify requests originating from the CLI
  */
-export const CLI_USER_AGENT = `esa-cli/${packageJson.version}`;
+export const CLI_USER_AGENT = `esa-cli/${VERSION}`;
 
 /**
  * CLI version from package.json
  */
-export const CLI_VERSION = packageJson.version;
+export const CLI_VERSION = VERSION;
